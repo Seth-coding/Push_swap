@@ -6,9 +6,10 @@
 /*   By: clepfeif <clepfeif@student.42lehavre.fr>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/19 13:17:07 by clepfeif         #+#    #+#              */
-/*   Updated: 2026/11/19 13:25:29 by clepfeif        ###   ########.fr        */
+/*   Updated: 2026/11/20 13:26:32 by clepfeif        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
+
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
@@ -19,11 +20,14 @@ typedef struct s_stack
 }	t_stack;
 
 /* Parsing */
-int		parse_args(int argc, char **argv);
+int		parse_args(int argc, char **argv, t_stack **stack);
+int		check_duplicates(t_stack *stack, int number);
+int		parse_number(char *str, t_stack **stack);
+void	free_stack(t_stack **stack);
 
 /* Stack */
 t_stack	*stack_new(int value);
-void	stack_add_back(t_stack **stack, t_stack *new);
+int		stack_add_back(t_stack **stack, int value);
 int		stack_size(t_stack *stack);
 void	stack_clear(t_stack **stack);
 

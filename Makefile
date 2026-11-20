@@ -17,7 +17,8 @@ SRCS = push_swap.c \
 	   swap.c \
        push.c \
        rotate.c \
-       reverse_rotate.c 
+       reverse_rotate.c \
+       free_stack.c
 
 OBJS = $(SRCS:.c=.o)
 
