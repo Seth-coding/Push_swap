@@ -6,7 +6,7 @@
 /*   By: guoctau <guoctau@student.42lehavre.fr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 12:58:32 by guoctau           #+#    #+#             */
-/*   Updated: 2026/11/24 12:52:45 by guoctau          ###   ########.fr       */
+/*   Updated: 2026/11/24 13:14:40 by guoctau          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,22 +59,16 @@ static void	rotate_to_top(t_stack **stack, int pos, int size, char pile)
 {
 	int	moves;
 
-	if (pos <= size / 2)
-	{
-		moves = pos;
-		while (moves-- > 0)
-		{
-			if (pile == 'a')
-				ra(stack);
-			else
-				rb(stack);
-		}
-		return ;
-	}
-	moves = size - pos;
+	moves = pos;
+	if (pos > size / 2)
+		moves = size - pos;
 	while (moves-- > 0)
 	{
-		if (pile == 'a')
+		if (pos <= size / 2 && pile == 'a')
+			ra(stack);
+		else if (pos <= size / 2)
+			rb(stack);
+		else if (pile == 'a')
 			rra(stack);
 		else
 			rrb(stack);
@@ -83,30 +77,26 @@ static void	rotate_to_top(t_stack **stack, int pos, int size, char pile)
 
 void	sort_medium(t_stack **a, t_stack **b)
 {
-	int	chunk_size;
+	int	chunk;
 	int	limit;
 	int	pos;
 
 	if (!a || !*a || is_sorted(*a))
 		return ;
-	chunk_size = get_chunk_size(stack_size(*a));
-	limit = chunk_size;
+	chunk = get_chunk_size(stack_size(*a));
+	limit = chunk;
 	while (*a)
 	{
 		pos = find_in_range(*a, limit);
-		if (pos == -1)
-		{
-			limit += chunk_size;
+		if (pos == -1 && (limit += chunk))
 			continue ;
-		}
 		rotate_to_top(a, pos, stack_size(*a), 'a');
 		pb(a, b);
-		if (get_rank(*b, (*b)->value) < limit - (chunk_size / 2))
+		if (get_rank(*b, (*b)->value) < limit - (chunk / 2))
 			rb(b);
 	}
-	while (*b)
+	while (*b && (pos = find_max_index(*b)) >= 0)
 	{
-		pos = find_max_index(*b);
 		rotate_to_top(b, pos, stack_size(*b), 'b');
 		pa(a, b);
 	}
