@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   reverse_rotate.c                                   :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: guoctau <guoctau@student.42lehavre.fr>     +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/19 12:55:35 by guoctau           #+#    #+#             */
-/*   Updated: 2026/11/20 15:34:34 by guoctau          ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   reverse_rotate.c                                  :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: clepfeif <clepfeif@student.42lehavre.fr>  #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/11/19 12:55:35 by clepfeif         #+#    #+#              */
+/*   Updated: 2026/11/23 11:04:16 by clepfeif        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,23 +31,27 @@ static void	reverse_rotate(t_stack **stack)
 	*stack = last;
 }
 
-void	rra(t_stack **a)
+void	rra(t_stack **a, t_bench *bench)
 {
 	if (!a || !*a || !(*a)->next)
 		return ;
 	reverse_rotate(a);
+	if (bench)
+		bench->rra++;
 	write(1, "rra\n", 4);
 }
 
-void	rrb(t_stack **b)
+void	rrb(t_stack **b, t_bench *bench)
 {
 	if (!b || !*b || !(*b)->next)
 		return ;
 	reverse_rotate(b);
+	if (bench)
+		bench->rrb++;
 	write(1, "rrb\n", 4);
 }
 
-void	rrr(t_stack **a, t_stack **b)
+void	rrr(t_stack **a, t_stack **b, t_bench *bench)
 {
 	int	rev_rotated;
 
@@ -63,5 +67,9 @@ void	rrr(t_stack **a, t_stack **b)
 		rev_rotated = 1;
 	}
 	if (rev_rotated)
+	{
+		if (bench)
+			bench->rrr++;
 		write(1, "rrr\n", 4);
+	}
 }

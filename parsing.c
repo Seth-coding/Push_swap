@@ -10,6 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+
 #include "push_swap.h"
 #include <limits.h>
 
@@ -35,21 +36,26 @@ int	is_valid_number(char *str)
 
 int	check_duplicates(t_stack *stack, int number)
 {
-	t_stack	*current;
-	t_stack	*check;
-
-	current = stack;
-	while (current)
+	while (stack)
 	{
-		check = current->next;
-		while (check)
-		{
-			if (check->value == current->value)
-				return (1);
-			check = check->next;
-		}
-		current = current->next;
+		if (stack->value == number)
+			return (1);
+		stack = stack->next;
 	}
+	return (0);
+}
+
+static int	is_overflow(long result, int digit, int sign)
+{
+	long	limit;
+
+	limit = INT_MAX;
+	if (sign == -1)
+		limit = -(long)INT_MIN;
+	if (result > limit / 10)
+		return (1);
+	if (result == limit / 10 && digit > limit % 10)
+		return (1);
 	return (0);
 }
 
@@ -77,23 +83,9 @@ int	parse_number(char *str, t_stack **stack)
 		result = result * 10 + digit;
 	}
 	result *= sign;
-	if (check_duplicates(*stack, (int) result))
+	if (check_duplicates(*stack, (int)result))
 		return (0);
-	return (stack_add_back(stack, (int) result));
-}
-
-static int	is_overflow(long result, int digit, int sign)
-{
-	long	limit;
-
-	limit = INT_MAX;
-	if (sign == -1)
-		limit = -(long) INT_MIN;
-	if (result > limit / 10)
-		return (1);
-	if (result == limit / 10 && digit > limit % 10)
-		return (1);
-	return (0);
+	return (stack_add_back(stack, (int)result));
 }
 
 int	parse_args(int argc, char **argv, t_stack **stack)
@@ -119,3 +111,4 @@ int	parse_args(int argc, char **argv, t_stack **stack)
 	}
 	return (1);
 }
+

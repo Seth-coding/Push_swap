@@ -1,14 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   strategy_medium.c                                  :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: guoctau <guoctau@student.42lehavre.fr>     +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/19 12:58:32 by guoctau           #+#    #+#             */
-/*   Updated: 2026/11/24 13:14:40 by guoctau          ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   strategy_medium.c                                 :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: clepfeif <clepfeif@student.42lehavre.fr>  #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/11/19 12:58:32 by clepfeif         #+#    #+#              */
+/*   Updated: 2026/11/26 10:16:58 by clepfeif        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
+
+#include "push_swap.h"
 
 #include "push_swap.h"
 
@@ -57,7 +59,8 @@ static int	find_in_range(t_stack *a, int max_rank)
 
 static void	rotate_to_top(t_stack **stack, int pos, int size, char pile)
 {
-	int	moves;
+	int		moves;
+	t_bench	*bench;
 
 	moves = pos;
 	if (pos > size / 2)
@@ -65,21 +68,20 @@ static void	rotate_to_top(t_stack **stack, int pos, int size, char pile)
 	while (moves-- > 0)
 	{
 		if (pos <= size / 2 && pile == 'a')
-			ra(stack);
+			ra(stack, bench);
 		else if (pos <= size / 2)
-			rb(stack);
+			rb(stack, bench);
 		else if (pile == 'a')
-			rra(stack);
+			rra(stack, bench);
 		else
-			rrb(stack);
+			rrb(stack, bench);
 	}
 }
 
-void	sort_medium(t_stack **a, t_stack **b)
+void	sort_medium(t_stack **a, t_stack **b, t_bench *bench, int pos)
 {
 	int	chunk;
 	int	limit;
-	int	pos;
 
 	if (!a || !*a || is_sorted(*a))
 		return ;
@@ -91,13 +93,13 @@ void	sort_medium(t_stack **a, t_stack **b)
 		if (pos == -1 && (limit += chunk))
 			continue ;
 		rotate_to_top(a, pos, stack_size(*a), 'a');
-		pb(a, b);
+		pb(a, b, bench);
 		if (get_rank(*b, (*b)->value) < limit - (chunk / 2))
-			rb(b);
+			rb(b, bench);
 	}
 	while (*b && (pos = find_max_index(*b)) >= 0)
 	{
 		rotate_to_top(b, pos, stack_size(*b), 'b');
-		pa(a, b);
+		pa(a, b, bench);
 	}
 }

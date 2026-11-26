@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   strategy_simple.c                                  :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: guoctau <guoctau@student.42lehavre.fr>     +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/19 12:59:18 by guoctau           #+#    #+#             */
-/*   Updated: 2026/11/23 12:53:40 by guoctau          ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   strategy_simple.c                                 :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: clepfeif <clepfeif@student.42lehavre.fr>  #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/11/19 12:59:18 by clepfeif         #+#    #+#              */
+/*   Updated: 2026/11/19 12:59:18 by clepfeif        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,11 +74,6 @@ void	sort_simple(t_stack **a, t_stack **b)
 	while (*b)
 		pa(a, b);
 }
-
-/*
-** Retourne 1 si la pile est triee par ordre croissant (du haut vers le bas),
-** sinon retourne 0. Une pile vide ou a un seul element est consideree triee.
-*/
 
 static int	is_sorted(t_stack *stack)
 {
