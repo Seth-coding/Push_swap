@@ -6,7 +6,7 @@
 /*   By: clepfeif <clepfeif@student.42lehavre.fr>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/19 13:17:07 by clepfeif         #+#    #+#              */
-/*   Updated: 2026/11/26 08:20:53 by clepfeif        ###   ########.fr        */
+/*   Updated: 2026/11/26 14:29:14 by clepfeif        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,12 +83,17 @@ void	rrr(t_stack **a, t_stack **b, t_bench *bench);
 /* Disorder */
 double	compute_disorder(t_stack *a);
 
-/* Strategies */
-void	sort_medium(t_stack **a, t_stack **b);
+/* Strategies simple */
 void	sort_simple(t_stack **a, t_stack **b);
-void	strategy_complex(t_stack **a, t_stack **b);
-void	strategy_adaptive(t_stack **a, t_stack **b);
-
+/*strategie medium*/
+void	sort_medium(t_stack **a, t_stack **b, t_bench *bench);
+/*strategie complex*/
+void	index_stack(t_stack *stack);
+int		get_max_bits(t_stack *stack);
+void	radix_sort(t_stack **a, t_stack **b, t_bench *bench);
+void	strategy_complex(t_stack **a, t_stack **b, t_bench *bench);
+/*strategie mahoraga*/
+void	strategy_mahoraga(t_stack **a, t_stack **b, t_bench *bench);
 /* Benchmark */
 void	bench_init(t_bench *bench);
 int		bench_total(t_bench *bench);

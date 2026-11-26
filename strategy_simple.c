@@ -6,7 +6,7 @@
 /*   By: clepfeif <clepfeif@student.42lehavre.fr>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/19 12:59:18 by clepfeif         #+#    #+#              */
-/*   Updated: 2026/11/19 12:59:18 by clepfeif        ###   ########.fr        */
+/*   Updated: 2026/11/26 14:48:10 by clepfeif        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,8 @@ static int	find_min_index(t_stack *stack)
 	return (min_idx);
 }
 
-static void	bring_to_top_a(t_stack **a, int target_idx, int size)
+static void	bring_to_top_a(t_stack **a, int target_idx, int size,
+	t_bench *bench)
 {
 	int	rotations;
 
@@ -44,17 +45,17 @@ static void	bring_to_top_a(t_stack **a, int target_idx, int size)
 	{
 		rotations = target_idx;
 		while (rotations-- > 0)
-			ra(a);
+			ra(a, bench);
 	}
 	else
 	{
 		rotations = size - target_idx;
 		while (rotations-- > 0)
-			rra(a);
+			rra(a, bench);
 	}
 }
 
-void	sort_simple(t_stack **a, t_stack **b)
+void	sort_simple(t_stack **a, t_stack **b, t_bench *bench)
 {
 	int	size;
 	int	min_idx;
@@ -67,12 +68,12 @@ void	sort_simple(t_stack **a, t_stack **b)
 		if (is_sorted(*a))
 			break ;
 		min_idx = find_min_index(*a);
-		bring_to_top_a(a, min_idx, size);
-		pb(a, b);
+		bring_to_top_a(a, min_idx, size, bench);
+		pb(a, b, bench);
 		size--;
 	}
 	while (*b)
-		pa(a, b);
+		pa(a, b, bench);
 }
 
 static int	is_sorted(t_stack *stack)
