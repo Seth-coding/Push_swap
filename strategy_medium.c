@@ -1,27 +1,33 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   strategy_medium.c                                 :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: clepfeif <clepfeif@student.42lehavre.fr>  #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/19 12:58:32 by clepfeif         #+#    #+#              */
-/*   Updated: 2026/11/26 10:16:29 by clepfeif        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   strategy_medium.c                                  :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: guoctau <guoctau@student.42lehavre.fr>     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/19 12:58:32 by guoctau           #+#    #+#             */
+/*   Updated: 2026/11/27 11:06:11 by guoctau          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int	get_rank(t_stack *stack, int val)
+static int	get_rank(t_stack *a, t_stack *b, int val)
 {
 	int	rank;
 
 	rank = 0;
-	while (stack)
+	while (a)
 	{
-		if (stack->value < val)
+		if (a->value < val)
 			rank++;
-		stack = stack->next;
+		a = a->next;
+	}
+	while (b)
+	{
+		if (b->value < val)
+			rank++;
+		b = b->next;
 	}
 	return (rank);
 }
@@ -33,37 +39,40 @@ static int	get_chunk_size(int size)
 	if (size <= 1)
 		return (1);
 	i = 1;
-	while (i * i <= size)
+	while (i <= size / i)
 		i++;
 	if (i - 1 <= 0)
 		return (1);
 	return (i - 1);
 }
 
-static int	find_in_range(t_stack *a, int max_rank)
+static int	find_in_range(t_stack *a, t_stack *b, int max_rank)
 {
-	int	pos;
+	t_stack	*curr;
+	int		pos;
 
+	curr = a;
 	pos = 0;
-	while (a)
+	while (curr)
 	{
-		if (get_rank(a, a->value) < max_rank)
+		if (get_rank(a, b, curr->value) < max_rank)
 			return (pos);
-		a = a->next;
+		curr = curr->next;
 		pos++;
 	}
 	return (-1);
 }
 
-static void	rotate_to_top(t_stack **stack, int pos, int size, char pile)
+static void	rotate_to_top(t_stack **stack, t_bench *bench, int pos, char pile)
 {
-	int		moves;
-	t_bench	*bench;
+	int	size;
+	int	moves;
 
+	size = stack_size(*stack);
 	moves = pos;
 	if (pos > size / 2)
 		moves = size - pos;
-	while (moves-- > 0)
+	while (moves > 0)
 	{
 		if (pos <= size / 2 && pile == 'a')
 			ra(stack, bench);
@@ -73,6 +82,7 @@ static void	rotate_to_top(t_stack **stack, int pos, int size, char pile)
 			rra(stack, bench);
 		else
 			rrb(stack, bench);
+		moves--;
 	}
 }
 
@@ -80,7 +90,6 @@ void	sort_medium(t_stack **a, t_stack **b, t_bench *bench)
 {
 	int	chunk;
 	int	limit;
-	int	pos;
 
 	if (!a || !*a || is_sorted(*a))
 		return ;
@@ -88,17 +97,19 @@ void	sort_medium(t_stack **a, t_stack **b, t_bench *bench)
 	limit = chunk;
 	while (*a)
 	{
-		pos = find_in_range(*a, limit);
-		if (pos == -1 && (limit += chunk))
-			continue ;
-		rotate_to_top(a, pos, stack_size(*a), 'a');
-		pb(a, b, bench);
-		if (get_rank(*b, (*b)->value) < limit - (chunk / 2))
-			rb(b, bench);
+		if (find_in_range(*a, *b, limit) == -1)
+			limit += chunk;
+		else
+		{
+			rotate_to_top(a, bench, find_in_range(*a, *b, limit), 'a');
+			pb(a, b, bench);
+			if (get_rank(*a, *b, (*b)->value) < limit - (chunk / 2))
+				rb(b, bench);
+		}
 	}
-	while (*b && (pos = find_max_index(*b)) >= 0)
+	while (*b)
 	{
-		rotate_to_top(b, pos, stack_size(*b), 'b');
+		rotate_to_top(b, bench, find_max_index(*b), 'b');
 		pa(a, b, bench);
 	}
 }
