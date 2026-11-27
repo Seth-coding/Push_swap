@@ -6,7 +6,7 @@
 /*   By: clepfeif <clepfeif@student.42lehavre.fr>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/19 13:17:07 by clepfeif         #+#    #+#              */
-/*   Updated: 2026/11/26 14:29:14 by clepfeif        ###   ########.fr        */
+/*   Updated: 2026/11/27 08:18:18 by clepfeif        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,7 @@ typedef struct s_bench
 	char	*strategy_name;
 	char	*complexity;
 	int		bench_enabled;
+	double	disorder;
 	int		sa;
 	int		sb;
 	int		ss;
@@ -84,7 +85,7 @@ void	rrr(t_stack **a, t_stack **b, t_bench *bench);
 double	compute_disorder(t_stack *a);
 
 /* Strategies simple */
-void	sort_simple(t_stack **a, t_stack **b);
+void	sort_simple(t_stack **a, t_stack **b, t_bench *bench);
 /*strategie medium*/
 void	sort_medium(t_stack **a, t_stack **b, t_bench *bench);
 /*strategie complex*/
