@@ -6,11 +6,9 @@
 /*   By: clepfeif <clepfeif@student.42lehavre.fr>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/19 12:58:32 by clepfeif         #+#    #+#              */
-/*   Updated: 2026/11/26 10:16:58 by clepfeif        ###   ########.fr        */
+/*   Updated: 2026/11/26 10:16:29 by clepfeif        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
-
-#include "push_swap.h"
 
 #include "push_swap.h"
 
@@ -78,10 +76,11 @@ static void	rotate_to_top(t_stack **stack, int pos, int size, char pile)
 	}
 }
 
-void	sort_medium(t_stack **a, t_stack **b, t_bench *bench, int pos)
+void	sort_medium(t_stack **a, t_stack **b, t_bench *bench)
 {
 	int	chunk;
 	int	limit;
+	int	pos;
 
 	if (!a || !*a || is_sorted(*a))
 		return ;

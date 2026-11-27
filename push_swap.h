@@ -6,7 +6,7 @@
 /*   By: clepfeif <clepfeif@student.42lehavre.fr>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/19 13:17:07 by clepfeif         #+#    #+#              */
-/*   Updated: 2026/11/27 08:18:18 by clepfeif        ###   ########.fr        */
+/*   Updated: 2026/11/27 09:26:52 by clepfeif        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -123,9 +123,9 @@ char	*ft_strjoin(char const *s1, char const *s2);
 size_t	ft_strlen(const char *s);
 int		ft_strncmp(const char *s1, const char *s2, size_t n);
 /*fonction printf car je sens que vscode va encore me casser les burnes*/
-int	ft_print_char_str(va_list args, char c);
-int	ft_print_number(va_list args, char c);
-int ft_print_hex_pointer(va_list args, char c,
-	unsigned long int	nb, int first);
-int	ft_printf(const char *format, ...);
+int		ft_print_char_str(va_list args, char c);
+int		ft_print_number(va_list args, char c);
+int		ft_print_hex_pointer(va_list args, char c,
+			unsigned long int nb, int first);
+int		ft_printf(const char *format, ...);
 #endif

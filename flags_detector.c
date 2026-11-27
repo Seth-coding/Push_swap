@@ -20,17 +20,17 @@ int	is_strategy_flag(char *arg)
 		return (0);
 	size = ft_strlen(arg);
 	if (size == ft_strlen("--simple")
-			&& ft_strncmp(arg, "--simple", size) == 0)
-	return (1);
+		&& ft_strncmp(arg, "--simple", size) == 0)
+		return (1);
 	if (size == ft_strlen("--medium")
-			&& ft_strncmp(arg, "--medium", size) == 0)
-	return (1);
+		&& ft_strncmp(arg, "--medium", size) == 0)
+		return (1);
 	if (size == ft_strlen("--complex")
-			&& ft_strncmp(arg, "--complex", size) == 0)
-	return (1);
+		&& ft_strncmp(arg, "--complex", size) == 0)
+		return (1);
 	if (size == ft_strlen("--adaptive")
-			&& ft_strncmp(arg, "--adaptive", size) == 0)
-	return (1);
+		&& ft_strncmp(arg, "--adaptive", size) == 0)
+		return (1);
 	return (0);
 }
 
@@ -42,8 +42,8 @@ int	is_bench_flag(char *arg)
 		return (0);
 	size = ft_strlen(arg);
 	if (size == ft_strlen("--bench")
-			&& ft_strncmp(arg, "--bench", size) == 0)
-	return (1);
+		&& ft_strncmp(arg, "--bench", size) == 0)
+		return (1);
 	return (0);
 }
 

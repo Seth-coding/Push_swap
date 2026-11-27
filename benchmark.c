@@ -36,9 +36,9 @@ int	bench_total(t_bench *bench)
 	if (!bench)
 		return (0);
 	total = bench->sa + bench->sb + bench->ss
-	+bench->pa + bench->pb
-	+bench->ra + bench->rb + bench->rr
-	+bench->rra + bench->rrb + bench->rrr;
+		+bench->pa + bench->pb
+		+bench->ra + bench->rb + bench->rr
+		+bench->rra + bench->rrb + bench->rrr;
 	return (total);
 }
 

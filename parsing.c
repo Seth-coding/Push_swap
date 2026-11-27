@@ -6,10 +6,9 @@
 /*   By: clepfeif <clepfeif@student.42lehavre.fr>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/19 12:57:38 by clepfeif         #+#    #+#              */
-/*   Updated: 2026/11/20 13:21:07 by clepfeif        ###   ########.fr        */
+/*   Updated: 2026/11/27 09:26:00 by clepfeif        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
-
 
 #include "push_swap.h"
 #include <limits.h>
@@ -51,7 +50,7 @@ static int	is_overflow(long result, int digit, int sign)
 
 	limit = INT_MAX;
 	if (sign == -1)
-		limit = -(long)INT_MIN;
+		limit = -(long) INT_MIN;
 	if (result > limit / 10)
 		return (1);
 	if (result == limit / 10 && digit > limit % 10)
@@ -83,9 +82,9 @@ int	parse_number(char *str, t_stack **stack)
 		result = result * 10 + digit;
 	}
 	result *= sign;
-	if (check_duplicates(*stack, (int)result))
+	if (check_duplicates(*stack, (int) result))
 		return (0);
-	return (stack_add_back(stack, (int)result));
+	return (stack_add_back(stack, (int) result));
 }
 
 int	parse_args(int argc, char **argv, t_stack **stack)
@@ -111,4 +110,3 @@ int	parse_args(int argc, char **argv, t_stack **stack)
 	}
 	return (1);
 }
-
