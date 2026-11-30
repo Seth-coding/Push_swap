@@ -6,7 +6,7 @@
 /*   By: clepfeif <clepfeif@student.42lehavre.fr>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/19 12:59:47 by clepfeif         #+#    #+#              */
-/*   Updated: 2026/11/25 11:18:57 by clepfeif        ###   ########.fr        */
+/*   Updated: 2026/11/30 08:01:26 by clepfeif        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,10 @@ void	bench_init(t_bench *bench)
 {
 	if (!bench)
 		return ;
+	bench->strategy_name = NULL;
+	bench->complexity = NULL;
+	bench->bench_enabled = 0;
+	bench->disorder = 0.0;
 	bench->sa = 0;
 	bench->sb = 0;
 	bench->ss = 0;
@@ -50,7 +54,7 @@ static void	print_disorder(double disorder)
 
 	percentage = disorder * 100.0;
 	integer_part = (int) percentage;
-	decimal_part = (percentage - integer_part) * 100;
+	decimal_part = (int)((percentage - integer_part) * 100);
 	ft_putstr_fd("[bench] Disorder: ", 2);
 	ft_putnbr_fd(integer_part, 2);
 	write(2, ".", 1);

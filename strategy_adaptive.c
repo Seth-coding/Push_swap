@@ -41,19 +41,16 @@ void	bench_init(t_bench *bench)
 void	strategy_mahoraga(t_stack **a, t_stack **b, t_bench *bench)
 {
 	int		size;
-	double	disorder;
 
 	if (!a || !b || !*a || !bench)
 		return ;
 	size = stack_size(*a);
-	disorder = compute_disorder(a);
-	bench->disorder = disorder;
 	if (size <= 5)
 	{
 		set_strategy(bench, "simple", ("O(n^2)"));
 		sort_simple(a, b, bench);
 	}
-	else if (disorder < 0.5)
+	else if (bench->disorder < 0.5)
 	{
 		set_strategy(bench, "medium", ("O(n sqrt(n))"));
 		sort_medium(a, b, bench);
