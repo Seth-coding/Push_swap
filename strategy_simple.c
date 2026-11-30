@@ -54,7 +54,8 @@ static void	bring_to_top_a(t_stack **a, int target_idx, int size,
 			rra(a, bench);
 	}
 }
-static int	is_sorted(t_stack *stack)
+
+int	is_sorted(t_stack *stack)
 {
 	if (!stack)
 		return (1);
@@ -66,6 +67,7 @@ static int	is_sorted(t_stack *stack)
 	}
 	return (1);
 }
+
 void	sort_simple(t_stack **a, t_stack **b, t_bench *bench)
 {
 	int	size;
@@ -86,5 +88,3 @@ void	sort_simple(t_stack **a, t_stack **b, t_bench *bench)
 	while (*b)
 		pa(a, b, bench);
 }
-
-

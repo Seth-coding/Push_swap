@@ -56,7 +56,7 @@ int		parse_number(char *str, t_stack **stack);
 void	free_stack(t_stack **stack);
 void	free_split(char **split);
 /*flag detector*/
-int detect_flags(int argc, char **argv, t_bench *bench);
+int		detect_flags(int argc, char **argv, t_bench *bench);
 /* Stack */
 t_stack	*stack_new(int value);
 int		stack_add_back(t_stack **stack, int value);
@@ -87,7 +87,7 @@ double	compute_disorder(t_stack *a);
 
 /* Strategies simple */
 void	sort_simple(t_stack **a, t_stack **b, t_bench *bench);
-int	is_sorted(t_stack *stack);
+int		is_sorted(t_stack *stack);
 /*strategie medium*/
 void	sort_medium(t_stack **a, t_stack **b, t_bench *bench);
 /*strategie complex*/

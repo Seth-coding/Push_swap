@@ -36,24 +36,24 @@ static int	parse_program(int argc, char **argv,
 
 static void	run_sort(t_stack **a, t_stack **b, t_bench *bench)
 {
-	if(!a || !b || !bench)
+	if (!a || !b || !bench)
 		return ;
-	if(bench->strategy_name == NULL)
+	if (bench->strategy_name == NULL)
 		strategy_mahoraga(a, b, bench);
-	else if(!ft_strncmp(bench->strategy_name, "--simple", 9))
+	else if (!ft_strncmp(bench->strategy_name, "--simple", 9))
 		sort_simple(a, b, bench);
-	else if(!ft_strncmp(bench->strategy_name, "--medium", 9))
+	else if (!ft_strncmp(bench->strategy_name, "--medium", 9))
 		sort_medium(a, b, bench);
-	else if(!ft_strncmp(bench->strategy_name, "--complex", 10))
+	else if (!ft_strncmp(bench->strategy_name, "--complex", 10))
 		strategy_complex(a, b, bench);
-	else if(!ft_strncmp(bench->strategy_name, "--adaptive", 11))
+	else if (!ft_strncmp(bench->strategy_name, "--adaptive", 11))
 		strategy_mahoraga(a, b, bench);
 }
 
 static void	cleanup(t_stack **a, t_stack **b)
 {
-	if(!a || !b)
-	return ;
+	if (!a || !b)
+		return ;
 	free_stack(a);
 	free_stack(b);
 }
