@@ -16,6 +16,7 @@ SRCS = push_swap.c \
        reverse_rotate.c \
        strategy_simple.c \
        strategy_medium.c \
+       strategy_medium_utils.c \
        strategy_complex.c \
        strategy_adaptive.c \
        flag_detector.c \
