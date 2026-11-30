@@ -6,7 +6,7 @@
 /*   By: clepfeif <clepfeif@student.42lehavre.fr>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/25 10:01:56 by clepfeif         #+#    #+#              */
-/*   Updated: 2026/11/30 08:02:22 by clepfeif        ###   ########.fr        */
+/*   Updated: 2026/11/30 14:20:03 by clepfeif        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,17 +45,13 @@ int	detect_flags(int argc, char **argv, t_bench *bench)
 	strategy_count = 0;
 	bench->strategy_name = "--adaptive";
 	bench->bench_enabled = 0;
+	bench->count_enabled = 0;
 	while (i < argc && !ft_strncmp(argv[i], "--", 2))
 	{
 		if (is_bench_flag(argv[i]))
 			bench->bench_enabled = 1;
-		else if (is_strategy_flag(argv[i]))
-		{
-			strategy_count++;
-			if (strategy_count > 1)
-				return (-1);
+		else if (is_strategy_flag(argv[i]) && ++strategy_count == 1)
 			bench->strategy_name = argv[i];
-		}
 		else
 			return (-1);
 		i++;

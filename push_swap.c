@@ -73,6 +73,8 @@ int	main(int argc, char **argv)
 		return (cleanup(&a, &b), 1);
 	bench.disorder = compute_disorder(a);
 	run_sort(&a, &b, &bench);
+	if (bench.count_enabled)
+    print_count(&bench);
 	if (bench.bench_enabled)
 		benchmark(&bench, bench.disorder);
 	cleanup(&a, &b);

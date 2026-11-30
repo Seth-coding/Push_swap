@@ -6,7 +6,7 @@
 /*   By: clepfeif <clepfeif@student.42lehavre.fr>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/19 12:58:45 by clepfeif         #+#    #+#              */
-/*   Updated: 2026/11/26 14:14:50 by clepfeif        ###   ########.fr        */
+/*   Updated: 2026/11/30 13:28:06 by clepfeif        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,6 +61,12 @@ int	get_max_bits(t_stack *stack)
 	return (bits);
 }
 
+static void	restore_stack(t_stack **a, t_stack **b, t_bench *bench)
+{
+	while (b && *b)
+		pa(a, b, bench);
+}
+
 void	radix_sort(t_stack **a, t_stack **b, t_bench *bench)
 {
 	int	max_bits;
@@ -68,10 +74,10 @@ void	radix_sort(t_stack **a, t_stack **b, t_bench *bench)
 	int	i;
 	int	j;
 
-	if (!a || !b || !*a)
+	if (!a || !b || !*a || !bench)
 		return ;
-	stack_size(*a);
-	get_max_bits(*a);
+	size = stack_size(*a);
+	max_bits = get_max_bits(*a);
 	i = 0;
 	while (i < max_bits)
 	{
@@ -84,20 +90,14 @@ void	radix_sort(t_stack **a, t_stack **b, t_bench *bench)
 				ra(a, bench);
 			j++;
 		}
+		restore_stack(a, b, bench);
 		i++;
 	}
-	restore_stack(a, b, bench);
-}
-
-static void	restore_stack(t_stack **a, t_stack **b, t_bench *bench)
-{
-	while (*b)
-		pa(a, b, bench);
 }
 
 void	strategy_complex(t_stack **a, t_stack **b, t_bench *bench)
 {
-	if (!a || !b || !*a)
+	if (!a || !b || !*a || !bench)
 		return ;
 	index_stack(*a);
 	radix_sort(a, b, bench);

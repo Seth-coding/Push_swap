@@ -19,7 +19,7 @@ SRCS = push_swap.c \
        strategy_medium_utils.c \
        strategy_complex.c \
        strategy_adaptive.c \
-       flag_detector.c \
+       flags_detector.c \
        free_stack.c \
        ft_memset.c \
        ft_lstdelone.c \
@@ -40,7 +40,7 @@ SRCS = push_swap.c \
        ft_calloc.c \
        ft_lstadd_back.c \
        ft_putnbr_fd.c \
-       ft_putstr_fd.c
+       ft_putstr_fd.c \
 
 OBJS = $(SRCS:.c=.o)
 

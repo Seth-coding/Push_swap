@@ -38,7 +38,8 @@ void	rra(t_stack **a, t_bench *bench)
 	reverse_rotate(a);
 	if (bench)
 		bench->rra++;
-	write(1, "rra\n", 4);
+	if(!bench->count_enabled)
+		write(1, "rra\n", 4);
 }
 
 void	rrb(t_stack **b, t_bench *bench)
@@ -48,7 +49,8 @@ void	rrb(t_stack **b, t_bench *bench)
 	reverse_rotate(b);
 	if (bench)
 		bench->rrb++;
-	write(1, "rrb\n", 4);
+	if(!bench->count_enabled)
+		write(1, "rrb\n", 4);
 }
 
 void	rrr(t_stack **a, t_stack **b, t_bench *bench)
@@ -70,6 +72,7 @@ void	rrr(t_stack **a, t_stack **b, t_bench *bench)
 	{
 		if (bench)
 			bench->rrr++;
-		write(1, "rrr\n", 4);
+		if(!bench->count_enabled)
+			write(1, "rrr\n", 4);
 	}
 }

@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   push_swap.h                                        :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: guoctau <guoctau@student.42lehavre.fr>     +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/19 13:17:07 by guoctau           #+#    #+#             */
-/*   Updated: 2026/11/30 10:55:52 by guoctau          ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   push_swap.h                                       :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: clepfeif <clepfeif@student.42lehavre.fr>  #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/11/19 13:17:07 by clepfeif         #+#    #+#              */
+/*   Updated: 2026/11/30 14:19:42 by clepfeif        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,7 @@ typedef struct s_bench
 	char	*strategy_name;
 	char	*complexity;
 	int		bench_enabled;
+	int		count_enabled;
 	double	disorder;
 	int		sa;
 	int		sb;
@@ -102,6 +103,7 @@ void	strategy_mahoraga(t_stack **a, t_stack **b, t_bench *bench);
 void	bench_init(t_bench *bench);
 int		bench_total(t_bench *bench);
 void	benchmark(t_bench *bench, double disorder);
+void	print_count(t_bench *bench);
 /* Benchmark utils*/
 void	print_operations_a(t_bench *bench);
 void	print_operations_b(t_bench *bench);

@@ -6,7 +6,7 @@
 /*   By: clepfeif <clepfeif@student.42lehavre.fr>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/19 12:54:25 by clepfeif         #+#    #+#              */
-/*   Updated: 2026/11/23 11:05:37 by clepfeif        ###   ########.fr        */
+/*   Updated: 2026/11/30 13:18:04 by clepfeif        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,20 +26,22 @@ static void	push(t_stack **dst, t_stack **src)
 
 void	pa(t_stack **a, t_stack **b, t_bench *bench)
 {
-	if (!b || !*b)
+	if (!a || !b || !*b)
 		return ;
 	push(a, b);
 	if (bench)
 		bench->pa++;
-	write(1, "pa\n", 3);
+	if(!bench->count_enabled)
+		write(1, "pa\n", 3);
 }
 
 void	pb(t_stack **a, t_stack **b, t_bench *bench)
 {
-	if (!a || !*a)
+	if (!b || !a || !*a)
 		return ;
 	push(b, a);
 	if (bench)
 		bench->pb++;
-	write(1, "pb\n", 3);
+	if(!bench->count_enabled)
+		write(1, "pb\n", 3);
 }
