@@ -29,8 +29,10 @@ void	sa(t_stack **a, t_bench *bench)
 	if (!swap_stack(a))
 		return ;
 	if (bench)
-		bench->sa++;
-	ft_printf("sa\n");
+	{
+		bench->sb++;
+		ft_printf("sa\n");
+	}
 }
 
 void	sb(t_stack **b, t_bench *bench)
@@ -38,9 +40,10 @@ void	sb(t_stack **b, t_bench *bench)
 	if (!swap_stack(b))
 		return ;
 	if (bench)
+	{
 		bench->sb++;
-	if(!bench->count_enabled)
 		ft_printf("sb\n");
+	}
 }
 
 void	ss(t_stack **a, t_stack **b, t_bench *bench)
@@ -54,7 +57,7 @@ void	ss(t_stack **a, t_stack **b, t_bench *bench)
 		return ;
 	if (bench)
 	{
-		bench->ss++;
+		bench->sb++;
 		ft_printf("ss\n");
 	}
 }

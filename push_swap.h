@@ -6,7 +6,7 @@
 /*   By: clepfeif <clepfeif@student.42lehavre.fr>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/19 13:17:07 by clepfeif         #+#    #+#              */
-/*   Updated: 2026/11/30 14:19:42 by clepfeif        ###   ########.fr        */
+/*   Updated: 2026/12/01 13:49:55 by clepfeif        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,7 @@ int		parse_number(char *str, t_stack **stack);
 void	free_stack(t_stack **stack);
 void	free_split(char **split);
 /*flag detector*/
-int	detect_flags(int argc, char **argv, t_bench *bench);
+int		detect_flags(int argc, char **argv, t_bench *bench);
 /* Stack */
 t_stack	*stack_new(int value);
 int		stack_add_back(t_stack **stack, int value);
@@ -128,9 +128,9 @@ char	*ft_strjoin(char const *s1, char const *s2);
 size_t	ft_strlen(const char *s);
 int		ft_strncmp(const char *s1, const char *s2, size_t n);
 /*fonction printf car je sens que vscode va encore me casser les burnes*/
-int	ft_print_char_str(va_list args, char c);
-int	ft_print_number(va_list args, char c);
-int ft_print_hex_pointer(va_list args, char c,
-	unsigned long int	nb, int first);
-int	ft_printf(const char *format, ...);
+int		ft_print_char_str(va_list args, char c);
+int		ft_print_number(va_list args, char c);
+int		ft_print_hex_pointer(va_list args, char c,
+			unsigned long int nb, int first);
+int		ft_printf(const char *format, ...);
 #endif

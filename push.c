@@ -6,7 +6,7 @@
 /*   By: clepfeif <clepfeif@student.42lehavre.fr>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/19 12:54:25 by clepfeif         #+#    #+#              */
-/*   Updated: 2026/11/30 13:18:04 by clepfeif        ###   ########.fr        */
+/*   Updated: 2026/12/01 13:49:39 by clepfeif        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,9 +30,10 @@ void	pa(t_stack **a, t_stack **b, t_bench *bench)
 		return ;
 	push(a, b);
 	if (bench)
-		bench->pa++;
-	if(!bench->count_enabled)
-		write(1, "pa\n", 3);
+	{
+		bench->sb++;
+		ft_printf("pa\n");
+	}
 }
 
 void	pb(t_stack **a, t_stack **b, t_bench *bench)
@@ -41,7 +42,8 @@ void	pb(t_stack **a, t_stack **b, t_bench *bench)
 		return ;
 	push(b, a);
 	if (bench)
-		bench->pb++;
-	if(!bench->count_enabled)
-		write(1, "pb\n", 3);
+	{
+		bench->sb++;
+		ft_printf("pb\n");
+	}
 }

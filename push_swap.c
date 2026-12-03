@@ -6,7 +6,7 @@
 /*   By: clepfeif <clepfeif@student.42lehavre.fr>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/27 11:13:51 by clepfeif         #+#    #+#              */
-/*   Updated: 2026/11/27 11:13:51 by clepfeif        ###   ########.fr        */
+/*   Updated: 2026/12/02 11:42:13 by clepfeif        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ static void	init_program(t_bench *bench)
 }
 
 static int	parse_program(int argc, char **argv,
-		t_stack **a, t_bench *bench)
+	t_stack	**a, t_bench *bench)
 {
 	int	start;
 
@@ -70,11 +70,9 @@ int	main(int argc, char **argv)
 	if (argc < 2)
 		return (0);
 	if (!parse_program(argc, argv, &a, &bench))
-		return (cleanup(&a, &b), 1);
+		return (cleanup(&a, &b), write(1, "Error\n", 7), 1);
 	bench.disorder = compute_disorder(a);
 	run_sort(&a, &b, &bench);
-	if (bench.count_enabled)
-    print_count(&bench);
 	if (bench.bench_enabled)
 		benchmark(&bench, bench.disorder);
 	cleanup(&a, &b);

@@ -20,6 +20,7 @@ void	bench_init(t_bench *bench)
 	bench->complexity = NULL;
 	bench->bench_enabled = 0;
 	bench->disorder = 0.0;
+	bench->count_enabled = 0;
 	bench->sa = 0;
 	bench->sb = 0;
 	bench->ss = 0;
@@ -91,7 +92,7 @@ void	benchmark(t_bench *bench, double disorder)
 	total = bench_total(bench);
 	print_disorder(disorder);
 	print_strategy(bench);
-	ft_putstr_fd("[bench] Total operations: ", 2);
+	ft_putstr_fd("[bench] Total operations: ", 1);
 	ft_putnbr_fd(total, 2);
 	write(2, "\n", 1);
 	print_operations_a(bench);
