@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   strategy_simple.c                                 :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: clepfeif <clepfeif@student.42lehavre.fr>  #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/19 12:59:18 by clepfeif         #+#    #+#              */
-/*   Updated: 2026/11/26 14:48:10 by clepfeif        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   strategy_simple.c                                  :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: guoctau <guoctau@student.42lehavre.fr>     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/19 12:59:18 by clepfeif          #+#    #+#             */
+/*   Updated: 2026/12/03 10:12:57 by guoctau          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,7 +76,7 @@ void	sort_simple(t_stack **a, t_stack **b, t_bench *bench)
 	if (!a || !*a || is_sorted(*a))
 		return ;
 	size = stack_size(*a);
-	while (size > 1)
+	while (size > 2)
 	{
 		if (is_sorted(*a))
 			break ;
@@ -85,6 +85,8 @@ void	sort_simple(t_stack **a, t_stack **b, t_bench *bench)
 		pb(a, b, bench);
 		size--;
 	}
+	if (!is_sorted(*a))
+		sa(a, bench);
 	while (*b)
 		pa(a, b, bench);
 }
